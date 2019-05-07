@@ -20,6 +20,6 @@
 
 ## Debugging Your First Plugin
 
-1. Move you plugin from `src\skse64\x64\Debug\MyFirstPlugin.dll` to `Skyrim Special Edition\Data\SKSE\Plugins\MyFirstPlugin.dll`.
+1. Move your plugin from `src\skse64\x64\Debug\MyFirstPlugin.dll` to `Skyrim Special Edition\Data\SKSE\Plugins\MyFirstPlugin.dll`.
 2. Run `Skyrim Special Edition\skse64_loader.exe` and [attach to it](https://i.imgur.com/O7tHGL4.png) by selecting _Debug_ -> _Attach to Process..._ and choosing _SkyrimSE.exe_ from the list of [available processes](https://i.imgur.com/rG56OiW.png).
 3. That's it! Your plugin is now loaded, and your debugger is attached to the process. Alternatively, you could try [setting a break point](https://i.imgur.com/DnnW9VD.png) before attaching the debugger and [step through your plugin's code](https://i.imgur.com/s1Ucs68.png).
