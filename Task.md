@@ -1,5 +1,5 @@
 ## Summary
-`SKSETaskInterface` can be accessed from `SKSEInterface` by calling `SKSEInterface::QueryInterface(kInterface_Task)`. The task interface allows plugin authors to execute code on the main thread. This can useful when synchronizing access to critical sections with the game's own threads, or as a means to delay a task for later processing.
+`SKSETaskInterface` can be accessed from `SKSEInterface` by calling `SKSEInterface::QueryInterface(kInterface_Task)`. The task interface allows plugin authors to execute code on the main thread. This can be useful when synchronizing access to critical sections with the game's own threads, or as a means to delay a task for later processing.
 
 ## Class Interface
 * `interfaceVersion`: This is the version of the exported interface. Plugin authors should assert on this field if they require a certain version.
