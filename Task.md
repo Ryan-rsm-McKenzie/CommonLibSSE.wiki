@@ -35,3 +35,11 @@ This class implements the interface defined by `TaskDelegate`.
 [Here](https://gist.github.com/Ryan-rsm-McKenzie/436ef9d4d053b0d5cf9cbd87268e8978) is a complete implementation of a plugin using `SKSETaskInterface`.
 
 ## CommonLib Extensions
+SKSE implements the task interface using named, virtual methods, instead of a functor-style syntax. This makes it inherently hostile to lambdas, forcing authors to derive a new delegate for every different task they wish to dispatch.
+
+CommonLib does away with this by using a `std::function` to act as a container for any callable objects passed to `AddTask`. Thus, tasks can now be defined inline using lambdas, simplifying code for executing simple, thread-safe tasks.
+
+Note that tasks execute outside of the scope they are defined in, so lambdas with capture should ensure the variables they are capturing exist beyond the scope of the lambda's definiton.
+
+
+[Here](https://gist.github.com/Ryan-rsm-McKenzie/90e9e3bde1584fcdac0c9feb1e352586) is a complete implementation of a plugin using CommonLib's `SKSE::TaskInterface`.
