@@ -1,5 +1,5 @@
 ## Summary
-`SKSEPapyrusInterface` can accessed from `SKSEInterface` by calling `QueryInterface(kInterface_Papyrus)`. The papyrus interface allows plugin authors to register functions with the papyrus virtual machine which users can take advantage of in the Papyrus scripting language.
+`SKSEPapyrusInterface` can accessed from `SKSEInterface` by calling `SKSEInterface::QueryInterface(kInterface_Papyrus)`. The papyrus interface allows plugin authors to register functions with the papyrus virtual machine which users can take advantage of in the Papyrus scripting language.
 
 ## Class Interface
 * `interfaceVersion`: This is the version of the exported interface. Plugin authors should assert on this field if they require a certain version.
