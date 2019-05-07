@@ -55,11 +55,12 @@ This is the function we will pass to `SKSEPapyrusInterface::Register` as a callb
 
 We end the function by returning `true` to SKSE to indicate that registration was successful.
 
-* **The .psc File**
-`MyClass.psc`
+* **The .psc File** `MyClass.psc`
 ```
 ScriptName MyClass
 
 String Function HelloWorld() Global Native
 Int Function Sum(Int a_num1, Int a_num2) Global Native
 ```
+
+[Here's](https://gist.github.com/Ryan-rsm-McKenzie/cabb89a80abb09663a1288cafddd21e6) a complete implementation of a plugin using `SKSEPapyrusInterface`.
