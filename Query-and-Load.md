@@ -1,4 +1,4 @@
-# Plugin Entry Point
+## Plugin Entry Point
 
 SKSE calls your plugin via two exported functions - `SKSEPlugin_Query` and `SKSEPlugin_Load`. These are the entry points for your plugin and you can consider them equivalent to `int main()`.
 
