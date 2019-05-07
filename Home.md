@@ -1,1 +1,1 @@
-Welcome to the CommonLibSSE wiki!
+**See the sidebar for quicklinks**
