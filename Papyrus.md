@@ -63,7 +63,7 @@ String Function HelloWorld() Global Native
 Int Function Sum(Int a_num1, Int a_num2) Global Native
 ```
 * `Global` indicates that the function is called independently of any object.
-* `Native` indicates that the function has a C++ implementation
+* `Native` indicates that the function has a C++ implementation.
 
 [Here](https://gist.github.com/Ryan-rsm-McKenzie/cabb89a80abb09663a1288cafddd21e6) is a complete implementation of a plugin using `SKSEPapyrusInterface`.
 
