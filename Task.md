@@ -1,5 +1,5 @@
 ## Summary
-`SKSETaskInterface` can accessed from `SKSEInterface` by calling `SKSEInterface::QueryInterface(kInterface_Task)`. The task interface allows plugin authors to execute code on the main thread. This can useful when synchronizing access to critical sections with the game's own threads, or as a means to delay a task for later processing.
+`SKSETaskInterface` can be accessed from `SKSEInterface` by calling `SKSEInterface::QueryInterface(kInterface_Task)`. The task interface allows plugin authors to execute code on the main thread. This can useful when synchronizing access to critical sections with the game's own threads, or as a means to delay a task for later processing.
 
 ## Class Interface
 * `interfaceVersion`: This is the version of the exported interface. Plugin authors should assert on this field if they require a certain version.
@@ -31,4 +31,7 @@ public:
 This class implements the interface defined by `TaskDelegate`.  
   * `Run` is called when the task is executing on the main thread. The task's main functionality should be implemented here.
   * `Dispose` is called when the task has finished running, and represents an abstract destructor. Notice that `TaskDelegate` doesn't define a virtual destructor, nor does it call one. Allocation and deallocation of the task is entirely up to the plugin author. In this example, it is assumed the task is allocated on the author's own heap, and is freed with a call to `delete`. However, the task is not required to be heap allocated, nor allocated on the author's own heap.
+
+[Here](https://gist.github.com/Ryan-rsm-McKenzie/436ef9d4d053b0d5cf9cbd87268e8978) is a complete implementation of a plugin using `SKSETaskInterface`.
+
 ## CommonLib Extensions
