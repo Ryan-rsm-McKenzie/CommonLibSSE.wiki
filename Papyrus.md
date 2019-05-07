@@ -6,7 +6,7 @@
 * `Register`: This method is used to delay function registration with the virtual machine until it's ready.
 
 ## Usage
-* Users should define a registration function matching the declared `typedef` for `RegisterFunctions` within the class. Note that SKSE does not register your functions for you; this is simply a delay functor. You must use the `VMClassRegistry*` passed as the first argument to register your functions.
+Users should define a registration function matching the declared `typedef` for `RegisterFunctions` within the class. Note that SKSE does not register your functions for you; this is simply a delay functor. You must use the `VMClassRegistry*` passed as the first argument to register your functions.
 
 * **The Papyrus Functions**  
 ```cpp
