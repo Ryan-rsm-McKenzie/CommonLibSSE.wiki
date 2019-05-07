@@ -3,6 +3,7 @@
 - [[Query and Load]]
 
 ### SKSE Interfaces
+- [[Papyrus]]
 
 ### Utilities
 - [[Logging]]
