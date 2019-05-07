@@ -10,6 +10,7 @@
 
 * **The Papyrus Functions**  
 ```cpp
+#include "common/ITypes.h"  // SInt32
 #include "skse64/GameTypes.h"  // BSFixedString
 #include "skse64/PapyrusNativeFunctions.h"  // StaticFunctionTag
 
@@ -27,6 +28,7 @@ These are the functions we will be registering with the virtual machine and whic
 
 * **The Registration Function**  
 ```cpp
+#include "common/ITypes.h"  // SInt32
 #include "skse64/GameTypes.h"  // BSFixedString
 #include "skse64/PapyrusNativeFunctions.h"  // NativeFunction, StaticFunctionTag
 #include "skse64/PapyrusVM.h"  // VMClassRegistry
@@ -43,5 +45,21 @@ This is the function we will pass to `SKSEPapyrusInterface::Register` as a callb
 * Note that `NativeFunction0`, `NativeFunction2`, etc. act as wrappers for our functions and do the conversion from vm handles Papyrus scripters interact with to C++ data types we can interact with. The `new` keyword means these wrappers are allocated on the heap and ownership is passed out to the the virtual machine.  
 * The `NativeFunction` template takes template parameters in the following order:
     * `Base`: This is base type of the function, which represents the object the function is called on. In our examples, it is `StaticFunctionTag`, indicating it is not called on any object. However, it could be any form type, such as `TESForm` (equivalent to a Papyrus `Form`) or `TESObjectREFR` (equivalent to a Papyrus `ObjectReference`).
-    * `Return`: This is the return type of the function. In our examples, we have `BSFixedString` (equivalent to a Papyrus `String`) and a `SInt32` return type (equivalent to a Papyrus `Int`). The return type could be some other arithmetic type (i.e. `float`), a form type, or return nothing (in which case the return type is `void`).
+    * `Return`: This is the return type of the function. In our examples, we have a `BSFixedString` (equivalent to a Papyrus `String`) and an `SInt32` return type (equivalent to a Papyrus `Int`). The return type could be some other arithmetic type (i.e. `float`), a form type, or return nothing (in which case the return type is `void`).
     * `Parameters`: These are the types of the parameters of the function. `NativeFunction0` takes no parameters, and as such lists no parameter types. `NativeFunction2` takes 2 parameters, and as such lists 2 parmeter types. If you wish to write a function that takes 3 parameters, use `NativeFunction3`, if you wish to write a function that takes 4 parameters, use `NativeFunction4`, etc.
+* The `NativeFunction` constructor takes 4 arguments:
+    * `fnName`: This is the name of the function as defined in the `.psc` file.
+    * `className`: This is the name of the papyrus class as defined by the `.psc` file.
+    * `callback`: This is the C++ callback and is the implementation of the function.
+    * `registry`: This is the virtual machine used to register the functions. You can simply forward the one SKSE passed you.
+
+We end the function by returning `true` to SKSE to indicate that registration was successful.
+
+* **The .psc File**
+`MyClass.psc`
+```
+ScriptName MyClass
+
+String Function HelloWorld() Global Native
+Int Function Sum(Int a_num1, Int a_num2) Global Native
+```
