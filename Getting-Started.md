@@ -11,10 +11,15 @@
 6. Copy `src\skse64\x64\Debug\skse64_X_X_XX.dll` to your root game directory (i.e. `Skyrim Special Edition\skse64_X_X_XX.dll`). You now have a debug build of SKSE ready for developing SKSE plugins.  
 7. Finally, grab a copy of [Steamless](https://github.com/atom0s/Steamless) and use it to strip Steam's anti-debug DRM from your copy of `SkyrimSE.exe`. Now you can attach a debugger to Skyrim and set breakpoints without the program crashing.
 
-
 # Building Your First Plugin
 
 1. Download the [example plugin](https://github.com/Ryan-rsm-McKenzie/ExamplePlugin-SKSE64) and [extract it](https://i.imgur.com/3enINl9.png) to `src\skse64\`.  
 2. [Add the project](https://i.imgur.com/qFQwWuS.png) to the solution by selecting _File_ -> _Add_ -> _Existing Project..._  
 3. Change SKSE64 to [build as a static lib](https://i.imgur.com/L0Kek6X.png) by right clicking on `skse64` in the _Solution Explorer_ and selecting _Properties_ -> _Configuration Properties_ -> _General_ -> _Project Defaults_ -> _Configuration Type_ -> _**Static library (.lib)**_  
 4. Finally, select `MyFirstPlugin` from the _Solution Explorer_ and [build it](https://i.imgur.com/U4QKkXu.png).
+
+# Debugging Your First Plugin
+
+1. Move you plugin from `src\skse64\x64\Debug\MyFirstPlugin.dll` to `Skyrim Special Edition\Data\SKSE\Plugins\MyFirstPlugin.dll`.
+2. Run `Skyrim Special Edition\skse64_loader.exe` and [attach to it](https://i.imgur.com/O7tHGL4.png) by selecting _Debug_ -> _Attach to Process..._ and choosing _SkyrimSE.exe_ from the list of [available processes](https://i.imgur.com/rG56OiW.png).
+3. That's it! Your plugin is now loaded, and your debugger is attached to the process. Alternatively, you could try [setting a break point](https://i.imgur.com/DnnW9VD.png) before attaching the debugger and [step through your plugin's code](https://i.imgur.com/s1Ucs68.png).
