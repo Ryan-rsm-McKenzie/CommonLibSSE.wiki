@@ -56,7 +56,7 @@ This is the function we will pass to `SKSEPapyrusInterface::Register` as a callb
 We end the function by returning `true` to SKSE to indicate that registration was successful.
 
 * **The .psc File** `MyClass.psc`
-```
+```Papyrus
 ScriptName MyClass
 
 String Function HelloWorld() Global Native
