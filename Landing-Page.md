@@ -1,0 +1,1 @@
+If you don't know where to start, head on over to [[Getting Started]]. Otherwise, see the sidebar for quick links.
