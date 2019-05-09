@@ -4,6 +4,7 @@
 
 ### SKSE Interfaces
 - [[Papyrus]]
+- [[Serialization]]
 - [[Task]]
 
 ### Utilities
