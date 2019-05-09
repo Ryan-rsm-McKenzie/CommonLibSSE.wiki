@@ -17,7 +17,7 @@
 * `ResolveFormId`: This takes a formID `formId` as it was when the save was made and writes the formID as it is when the save is loaded into `formIdOut`. It returns a boolean indicating success.
 
 ## Usage
-Authors should define one function for each callback they wish to register, matching the declared `typedef` for `EventCallback`. In these callbacks, users can used the passed `SKSESerializationInterface*` to perform the serialization tasks that are required for their plugin.
+Authors should define one function for each callback they wish to register, matching the declared `typedef` for `EventCallback`. In these callbacks, authors can use the passed `SKSESerializationInterface*` to perform the serialization tasks that are required for their plugin.
 
 * **The Save Callback**
 ```cpp
