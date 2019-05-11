@@ -81,14 +81,16 @@ void LoadCallback(SKSESerializationInterface* a_intfc)
             }
             break;
         case 'ARR_':
-            length = a_intfc->ReadRecordData(&length, sizeof(length));
-            for (UInt32 i = 0; i < length; ++i) {
-                int elem;
-                if (!a_intfc->ReadRecordData(&elem, sizeof(elem))) {
-                    _ERROR("Failed to load elem!");
-                    break;
-                } else {
-                    arr.push_back(elem);
+            {
+                std::size_t size = a_intfc->ReadRecordData(&size, sizeof(size));
+                for (UInt32 i = 0; i < size; ++i) {
+                    int elem;
+                    if (!a_intfc->ReadRecordData(&elem, sizeof(elem))) {
+                        _ERROR("Failed to load elem!");
+                        break;
+                    } else {
+                        arr.push_back(elem);
+                    }
                 }
             }
             break;
