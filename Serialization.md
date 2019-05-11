@@ -44,7 +44,7 @@ void SaveCallback(SKSESerializationInterface* a_intfc)
     if (!a_intfc->OpenRecord('ARR_', 1)) {
         _ERROR("Failed to open record for arr!");
     } else {
-        UInt32 size = arr.size();
+        std::size_t size = arr.size();
         if (!a_intfc->WriteRecordData(&size, sizeof(size))) {
             _ERROR("Failed to write size of arr!");
         } else {
