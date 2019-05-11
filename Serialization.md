@@ -102,3 +102,8 @@ void LoadCallback(SKSESerializationInterface* a_intfc)
 In this example, we're attempting to load an integer `num` and the contents of a vector `arr`. We call `GetNextRecordInfo` in a `while` loop and `switch-case` on the extracted record types to deserialize from the file. In the case of `num`, we call `ReadRecordData` directly with `num` to deserialize its value. In the case of `arr`, we first deserialize the size of the array from the file, and then insert its elements into the vector, one at a time.
 
 [Here](https://gist.github.com/Ryan-rsm-McKenzie/855b0d30a532decd71841926962e00ba) is a complete implementation of a plugin using `SKSESerializationInterface`.
+
+## CommonLib Extensions
+* CommonLib wraps the SKSE interface by using reference types instead of pointer types, where convenient, and passes your plugin handle for you automatically.
+
+[Here](https://gist.github.com/Ryan-rsm-McKenzie/b1c1e04f95f471c200834b6ac7ebd962) is a complete implementation of a plugin using CommonLib's SKSE::SerializationInterface.
