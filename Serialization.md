@@ -33,7 +33,7 @@ void SaveCallback(SKSESerializationInterface* a_intfc)
 {
     SInt32 num = 42;
     std::vector<SInt32> arr;
-    for (int i = 0; i < 10; ++i) {
+    for (std::size_t i = 0; i < 10; ++i) {
         arr.push_back(i);
     }
     
@@ -100,3 +100,5 @@ void LoadCallback(SKSESerializationInterface* a_intfc)
 }
 ```
 In this example, we're attempting to load an integer `num` and the contents of a vector `arr`. We call `GetNextRecordInfo` in a `while` loop and `switch-case` on the extracted record types to deserialize from the file. In the case of `num`, we call `ReadRecordData` directly with `num` to deserialize its value. In the case of `arr`, we first deserialize the size of the array from the file, and then insert its elements into the vector, one at a time.
+
+[Here](https://gist.github.com/Ryan-rsm-McKenzie/855b0d30a532decd71841926962e00ba) is a complete implementation of a plugin using `SKSESerializationInterface`.
