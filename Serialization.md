@@ -3,8 +3,8 @@
 
 ## Class Interface
 * `version`: This is the version of the exported interface. Plugin authors should assert on this field if they require a certain version.
-* `SetUniqueID`: This sets a unique signature for your plugin, which SKSE will use to call your plugin when serializing to/from the co-save. Give it a four letter signature that's a shorthand for your plugin name (i.e. `'PLGN'`).
-* `SetRevertCallback`:
+* `SetUniqueID`: This sets a unique signature for the plugin, which SKSE will use to call it plugin when serializing to/from the co-save. Give it a four letter signature that's a shorthand for the plugin name (i.e. `'PLGN'`).
+* `SetRevertCallback`: This assigns the function that will be called whenever the game swaps between save profiles.
 * `SetSaveCallback`: This assigns the function that will be called whenever the game saves.
 * `SetLoadCallback`: This assigns the function that will be called whenever the game loads.
 * `SetFormDeleteCallback`: This assigns the function that will be called whenever a form is deleted.
@@ -16,6 +16,11 @@
 * `ResolveHandle`: This takes a virtual machine handle `handle` as it was when the save was made and writes the handle as it is when the save is loaded into `handleOut`. It returns a boolean indicating success.
 * `ResolveFormId`: This takes a formID `formId` as it was when the save was made and writes the formID as it is when the save is loaded into `formIdOut`. It returns a boolean indicating success.
 
+## Important Notes
+* Authors should pass a pointer to the beginning of the data that they wish to serialize as the `buf` parameter, and pass the size of that data, in bytes, as the `length` paremeter. For example, given `SInt32 num`, one would call `SKSESerializationInterface::WriteRecordData(&num, sizeof(num))` in order to serialize the value stored in `num`.
+* Authors should take care that they are serializing the data they actually wish to serialize. For example, given `SInt32* num` one might call `SKSESerializationInterface::WriteRecordData(&num, sizeof(num))`, however this would serialize the address of `num`, and not the value itself. `num` is a pointer, and as such, it stores a the address of an integer value. If one wishes to serialize that value, they can simply pass the value in the pointer itself as our buffer. One must also take care that they are taking the size of the type pointed to, and not the size of the pointer. `sizeof(num)` is equivalent to `sizeof(SInt32*)` which is not necessarily equivalent to `sizeof(SInt32)`. Thus, the proper call to serialize `num` would look like `SKSESerializationInterface::WriteRecordData(num, sizeof(SInt32))`.
+* Authors should take care to serialize fixed-width data types. For example, instead of using `int` authors should use `SInt32`, which is a 32-bit, signed integer equivalent to `int`.
+
 ## Usage
 Authors should define one function for each callback they wish to register, matching the declared `typedef` for `EventCallback`. In these callbacks, authors can use the passed `SKSESerializationInterface*` to perform the serialization tasks that are required for their plugin.
 
@@ -26,8 +31,8 @@ Authors should define one function for each callback they wish to register, matc
 
 void SaveCallback(SKSESerializationInterface* a_intfc)
 {
-    int num = 42;
-    std::vector<int> arr;
+    SInt32 num = 42;
+    std::vector<SInt32> arr;
     for (int i = 0; i < 10; ++i) {
         arr.push_back(i);
     }
@@ -53,6 +58,7 @@ void SaveCallback(SKSESerializationInterface* a_intfc)
     }
 }
 ```
+In this example, we're attempting to save an integer `num` and the contents of a vector `arr`. In the case of `num`, we use `WriteRecord` to open a record and write its value to the co-save. In the case of `arr`, we call `OpenRecord` to open a record for the array, and `WriteRecordData` to serialize the number of elements in the array. Finally, we iterate over the contents of the array and serialize them one at a time.
 
 * **The Load Callback**
 ```cpp
@@ -61,8 +67,8 @@ void SaveCallback(SKSESerializationInterface* a_intfc)
 
 void LoadCallback(SKSESerializationInterface* a_intfc)
 {
-    int num;
-    std::vector<int> arr;
+    SInt32 num;
+    std::vector<SInt32> arr;
 
     UInt32 type;
     UInt32 version;
@@ -93,5 +99,4 @@ void LoadCallback(SKSESerializationInterface* a_intfc)
     }
 }
 ```
-
-You'll notice in these callbacks, that we aren't doing something like `a_intfc->WriteRecordData(&arr, arr.size());`. The problem with this statement is that the pointer we passed as the buffer points to the `std::vector` structure and not the underlying data itself, where the `int`'s are stored. This approach also doesn't take into account the size of an `int`. Remember that we're telling the interface to serialize a number of bytes from the provided buffer, so we must convert out `int` into a size using `sizeof` and multiply that by the number of elements in the container. A correct way to serialize the vector in a single statement would be `a_intfc->WriteRecordData(arr.data(), arr.size() * sizeof(int));`, however, this approach constrains the layout of our data. Consider a structure `struct Data { int num1, num2, num3; };`, which we directly serialize using the preceding statement. This would work fine, until we wanted to reorder our member variables so that our structure now looks like `struct Data { int num3, num2, num1; };`. Now when we go to load our data, we will be loading what should be `num1` into `num3` and vice-versa. Thus, it's better to serialize your data one element at a time, so as to give yourself the flexibility to adjust the layout of your structures.
+In this example, we're attempting to load an integer `num` and the contents of a vector `arr`. We call `GetNextRecordInfo` in a `while` loop and `switch-case` on the extracted record types to deserialize from the file. In the case of `num`, we call `ReadRecordData` directly with `num` to deserialize its value. In the case of `arr`, we first deserialize the size of the array from the file, and then insert its elements into the vector, one at a time.
