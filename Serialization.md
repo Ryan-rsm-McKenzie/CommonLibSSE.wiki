@@ -108,4 +108,4 @@ In this example, we're attempting to load an integer `num` and the contents of a
 ## CommonLib Extensions
 * CommonLib wraps the SKSE interface by using reference types instead of pointer types, where convenient, and passes your plugin handle for you automatically.
 
-[Here](https://gist.github.com/Ryan-rsm-McKenzie/b1c1e04f95f471c200834b6ac7ebd962) is a complete implementation of a plugin using CommonLib's SKSE::SerializationInterface.
+[Here](https://gist.github.com/Ryan-rsm-McKenzie/b1c1e04f95f471c200834b6ac7ebd962) is a complete implementation of a plugin using CommonLib's `SKSE::SerializationInterface`.
