@@ -4,7 +4,7 @@
 ## Class Interface
 * `interfaceVersion`: This is the version of the exported interface. Plugin authors should assert on this field if they require a certain version.
 * `AddTask`: This method takes a task derived from SKSE's `TaskDelegate` class, and adds it to the task queue.
-* `AddUITask`: This method takes a task derived from SKSE's `UIDelegate_v1` class, and adds it to the ui task queue. Use it for Scaleform related tasks.
+* `AddUITask`: This method takes a task derived from SKSE's `UIDelegate_v1` class, and adds it to the UI task queue. Use it for Scaleform related tasks.
 
 ## Usage
 Users should implement a class that derives from `TaskDelegate`, and pass it to `AddTask`.
