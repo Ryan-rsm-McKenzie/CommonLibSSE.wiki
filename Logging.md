@@ -18,9 +18,9 @@ CommonLib forgoes SKSE's logging implementation in favor of its own implementati
   * `a_printLevel`: The minimum level required.
 * `UseLogStamp`: Enables the logger to automatically prefix the type of the message to the message itself (e.g. `_MESSAGE("Hello world!")` prints as `[MESSAGE] Hello world!`). Returns the previously set value.
   * `a_enable`: Pass `true` to enable the feature, `false` to disable it.
-* `UseTimeStamp`: Enables the logger to automatically prefix the message with the time the message was logged. Returns the previously set value.
+* `UseTimeStamp`: Enables the logger to automatically prefix the message with the time the message was logged. Returns the previously set values.
   * `a_enable`: Pass `true` to enable the feature, `false` to disable it.
-  * `a_fmt24Hour`: Pass `true` to use a 24-hour format, `false` to use a 12-hour format.
+  * `a_fmt`: The format to pass to [`std::put_time`](https://en.cppreference.com/w/cpp/io/manip/put_time).
 * `Print`: Prints the string to the log.
   * `a_level`: The level of the message. The overload without this argument will print regardless of the required print level.
   * `a_string`: The message to print.
