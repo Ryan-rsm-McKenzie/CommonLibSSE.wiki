@@ -31,7 +31,7 @@
   * Install [Xbyak](https://github.com/herumi/xbyak) with `vcpkg install xbyak:x64-windows-custom`.
   * Install [span-lite](https://github.com/martinmoene/span-lite) with `vcpkg install span-lite:x64-windows-custom`.
 * Add Skyrim: Special Edition's path as an environment variable entitled [`Skyrim64Path`](https://i.imgur.com/rR553SR.png). This should point to the folder containing the main executable ([`SkyrimSE.exe`](https://i.imgur.com/jD2MtKU.png)).
-* Clone a copy of CommonLibSSE to your computer and add its path as an environment variable entitled [`CommonLibSSEPath`](https://i.imgur.com/xP7CYY3.png). This should point to the folder containing the solution file ([`CommonLibSSE .sln`](https://i.imgur.com/4nMRE7d.png)).
+* Clone a copy of CommonLibSSE to your computer and add its path as an environment variable entitled [`CommonLibSSEPath`](https://i.imgur.com/xP7CYY3.png). This should point to the folder containing the solution file ([`CommonLibSSE.sln`](https://i.imgur.com/4nMRE7d.png)).
 * Clone a copy of the [example plugin](https://github.com/Ryan-rsm-McKenzie/ExamplePlugin-CommonLibSSE) to your computer.
 * Open the example plugin's solution file ([`MyFirstPlugin.sln`](https://i.imgur.com/ohDsLzn.png)) and [build it](https://i.imgur.com/goq95BB.png).
 
