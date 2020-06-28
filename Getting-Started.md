@@ -11,6 +11,7 @@
     * **LNK4221**: This link warning indicates an unused object file, which implies certain code is completely unused by the project. In a reverse-engineered resource such as SKSE, where you won't be using everything, you can feel free to ignore this warning.  
 * Copy `src\skse64\x64\Debug\skse64_X_X_XX.dll` to your root game directory (i.e. `Skyrim Special Edition\skse64_X_X_XX.dll`). You now have a debug build of SKSE ready for developing SKSE plugins.  
 * Finally, grab a copy of [Steamless](https://github.com/atom0s/Steamless) and use it to strip Steam's anti-debug DRM from your copy of `SkyrimSE.exe`. Now you can attach a debugger to Skyrim and set breakpoints without the program crashing.
+  * Make sure to save the original executable and rename the unpacked one from `SkyrimSE.exe.unpacked.exe` to `Skyrim.exe`
 
 ## Building Your First Plugin
 
@@ -23,6 +24,12 @@
 
 ### CommonLibSSE
 
+* Vcpkg is what I use to automatically manage and build all of my dependencies. If you want to manage your dependencies manually, go ahead and skip these steps.
+  * Download and install [Vcpkg](https://github.com/microsoft/vcpkg).
+  * Integrate vcpkg with `vcpkg integrate install`
+  * Go to `triplets\community` and duplicate the file `x64-windows-static-md.cmake`. Rename it to [`x64-windows-custom.cmake`](https://i.imgur.com/zmLV4p7.png).
+  * Install [Xbyak](https://github.com/herumi/xbyak) with `vcpkg install xbyak:x64-windows-custom`.
+  * Install [span-lite](https://github.com/martinmoene/span-lite) with `vcpkg install span-lite:x64-windows-custom`.
 * Add Skyrim: Special Edition's path as an environment variable entitled [`Skyrim64Path`](https://i.imgur.com/rR553SR.png). This should point to the folder containing the main executable ([`SkyrimSE.exe`](https://i.imgur.com/jD2MtKU.png)).
 * Clone a copy of CommonLibSSE to your computer and add its path as an environment variable entitled [`CommonLibSSEPath`](https://i.imgur.com/xP7CYY3.png). This should point to the folder containing the solution file ([`CommonLibSSE .sln`](https://i.imgur.com/4nMRE7d.png)).
 * Clone a copy of the [example plugin](https://github.com/Ryan-rsm-McKenzie/ExamplePlugin-CommonLibSSE) to your computer.
